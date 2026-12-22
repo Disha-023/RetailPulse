@@ -1,0 +1,559 @@
+/* RetailPulse - Global Enterprise BI Theme */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --rp-navy: #0f172a;
+    --rp-navy-light: #1e293b;
+    --rp-navy-border: #334155;
+    --rp-bg: #f8fafc;
+    --rp-surface: #ffffff;
+    --rp-border: #e2e8f0;
+    --rp-border-strong: #cbd5e1;
+    --rp-indigo: #4f46e5;
+    --rp-indigo-hover: #4338ca;
+    --rp-indigo-soft: #eef2ff;
+    --rp-sky: #0ea5e9;
+    --rp-green: #059669;
+    --rp-green-soft: #ecfdf5;
+    --rp-red: #dc2626;
+    --rp-red-soft: #fef2f2;
+    --rp-amber: #d97706;
+    --rp-amber-soft: #fffbeb;
+    --rp-text: #0f172a;
+    --rp-text-secondary: #334155;
+    --rp-text-muted: #64748b;
+    --rp-radius: 12px;
+    --rp-radius-sm: 8px;
+    --rp-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+    --rp-shadow-hover: 0 4px 12px rgba(15, 23, 42, 0.08);
+}
+
+/* Base app styling */
+html, body, [class*="css"] {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.stApp {
+    background-color: var(--rp-bg);
+    color: var(--rp-text);
+}
+
+/* Tighten main block container for crisp BI density */
+.block-container {
+    padding-top: 1.4rem !important;
+    padding-bottom: 2.2rem !important;
+    padding-left: 2rem !important;
+    padding-right: 2rem !important;
+    max-width: 1480px !important;
+}
+
+/* Subtle top header bar */
+header[data-testid="stHeader"] {
+    background: rgba(248, 250, 252, 0.85) !important;
+    backdrop-filter: blur(6px);
+    height: 2.6rem;
+}
+
+/* Hide default deploy button & footer clutter */
+#MainMenu { visibility: hidden; }
+footer { visibility: hidden; }
+div[data-testid="stToolbar"] { right: 1rem; }
+
+/* ============================================================
+   SIDEBAR - Deep Navy Enterprise Shell
+   ============================================================ */
+section[data-testid="stSidebar"] {
+    background-color: var(--rp-navy) !important;
+    border-right: 1px solid var(--rp-navy-light);
+    min-width: 270px;
+}
+
+section[data-testid="stSidebar"] > div:first-child {
+    background-color: var(--rp-navy) !important;
+    padding-top: 1.1rem;
+}
+
+section[data-testid="stSidebar"] p,
+section[data-testid="stSidebar"] span,
+section[data-testid="stSidebar"] label,
+section[data-testid="stSidebar"] div {
+    color: #e2e8f0;
+}
+
+/* Sidebar Brand Card */
+.rp-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 0.25rem 0.2rem 1rem 0.2rem;
+    margin-bottom: 0.6rem;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.rp-brand-mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: #4f46e5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(79, 70, 229, 0.45);
+}
+
+.rp-brand-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: #f8fafc !important;
+    line-height: 1.15;
+}
+
+.rp-brand-tagline {
+    font-size: 0.7rem;
+    font-weight: 400;
+    color: #94a3b8 !important;
+    line-height: 1.25;
+    margin-top: 2px;
+}
+
+/* Sidebar Navigation Links (st.navigation) */
+div[data-testid="stSidebarNav"] {
+    padding-top: 0.2rem !important;
+    padding-bottom: 0.6rem !important;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    margin-bottom: 0.75rem;
+}
+
+div[data-testid="stSidebarNav"] header,
+div[data-testid="stSidebarNav"] span[data-testid="stNavSectionHeader"],
+div[data-testid="stSidebarNavSeparator"] {
+    font-size: 0.68rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    color: #64748b !important;
+}
+
+div[data-testid="stSidebarNav"] ul li a {
+    border-radius: 8px !important;
+    padding: 0.48rem 0.7rem !important;
+    margin: 2px 0 !important;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+div[data-testid="stSidebarNav"] ul li a span {
+    color: #cbd5e1 !important;
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+}
+
+div[data-testid="stSidebarNav"] ul li a:hover {
+    background-color: rgba(148, 163, 184, 0.12) !important;
+}
+
+div[data-testid="stSidebarNav"] ul li a[aria-current="page"] {
+    background-color: rgba(79, 70, 229, 0.24) !important;
+    border-left: 3px solid #6366f1;
+}
+
+div[data-testid="stSidebarNav"] ul li a[aria-current="page"] span {
+    color: #ffffff !important;
+    font-weight: 600 !important;
+}
+
+/* Sidebar Section Headers */
+.rp-sidebar-heading {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #94a3b8 !important;
+    margin: 0.6rem 0 0.5rem 0;
+}
+
+/* Sidebar input controls */
+section[data-testid="stSidebar"] div[data-baseweb="select"] > div,
+section[data-testid="stSidebar"] div[data-baseweb="input"] > div,
+section[data-testid="stSidebar"] input {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+    color: #f1f5f9 !important;
+    border-radius: 8px !important;
+    font-size: 0.84rem !important;
+}
+
+section[data-testid="stSidebar"] div[data-baseweb="select"] span[data-baseweb="tag"] {
+    background-color: rgba(79, 70, 229, 0.38) !important;
+    border: 1px solid rgba(99, 102, 241, 0.45) !important;
+    color: #f8fafc !important;
+    border-radius: 6px !important;
+    font-size: 0.75rem !important;
+}
+
+section[data-testid="stSidebar"] div[data-baseweb="select"] svg {
+    fill: #94a3b8 !important;
+}
+
+section[data-testid="stSidebar"] label p {
+    font-size: 0.76rem !important;
+    font-weight: 600 !important;
+    color: #cbd5e1 !important;
+    margin-bottom: 0.15rem !important;
+}
+
+/* Sidebar buttons */
+section[data-testid="stSidebar"] .stButton > button {
+    background-color: #1e293b !important;
+    color: #e2e8f0 !important;
+    border: 1px solid #334155 !important;
+    border-radius: 8px !important;
+    font-size: 0.82rem !important;
+    font-weight: 600 !important;
+    padding: 0.42rem 0.75rem !important;
+    transition: all 0.15s ease;
+}
+
+section[data-testid="stSidebar"] .stButton > button:hover {
+    background-color: #4f46e5 !important;
+    border-color: #4f46e5 !important;
+    color: #ffffff !important;
+}
+
+/* Sidebar expander */
+section[data-testid="stSidebar"] details {
+    background-color: rgba(30, 41, 59, 0.65) !important;
+    border: 1px solid #334155 !important;
+    border-radius: 8px !important;
+    margin-top: 0.65rem;
+}
+
+section[data-testid="stSidebar"] details summary {
+    padding: 0.45rem 0.65rem !important;
+    font-size: 0.78rem !important;
+    font-weight: 600 !important;
+    color: #cbd5e1 !important;
+}
+
+section[data-testid="stSidebar"] .stCaption {
+    color: #94a3b8 !important;
+}
+
+.rp-sidebar-footer {
+    margin-top: 1.1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(148, 163, 184, 0.16);
+    font-size: 0.72rem;
+    color: #64748b !important;
+    line-height: 1.45;
+}
+
+.rp-sidebar-badge {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(79, 70, 229, 0.22);
+    color: #a5b4fc !important;
+    font-size: 0.66rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+    letter-spacing: 0.03em;
+}
+
+/* Ensure sidebar collapse/expand control stays visible & crisp */
+button[data-testid="stSidebarCollapseButton"] svg {
+    fill: #94a3b8 !important;
+}
+
+/* ============================================================
+   PAGE HEADER
+   ============================================================ */
+.rp-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 1rem;
+    margin-bottom: 1.25rem;
+    border-bottom: 1px solid var(--rp-border);
+}
+
+.rp-page-eyebrow {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--rp-indigo);
+    margin-bottom: 0.25rem;
+}
+
+.rp-page-title {
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: var(--rp-text);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin: 0;
+}
+
+.rp-page-subtitle {
+    font-size: 0.9rem;
+    color: var(--rp-text-muted);
+    margin-top: 0.28rem;
+    font-weight: 400;
+}
+
+.rp-header-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.rp-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0.34rem 0.72rem;
+    background: var(--rp-surface);
+    border: 1px solid var(--rp-border);
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 500;
+    color: var(--rp-text-secondary);
+    box-shadow: var(--rp-shadow);
+}
+
+.rp-pill strong {
+    color: var(--rp-text);
+    font-weight: 600;
+}
+
+.rp-pill-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--rp-green);
+}
+
+/* ============================================================
+   KPI CARDS
+   ============================================================ */
+.rp-kpi-card {
+    background: var(--rp-surface);
+    border: 1px solid var(--rp-border);
+    border-radius: var(--rp-radius);
+    padding: 1rem 1.15rem;
+    box-shadow: var(--rp-shadow);
+    transition: box-shadow 0.18s ease, border-color 0.18s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.rp-kpi-card:hover {
+    box-shadow: var(--rp-shadow-hover);
+    border-color: var(--rp-border-strong);
+}
+
+.rp-kpi-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 0.55rem;
+}
+
+.rp-kpi-label {
+    font-size: 0.74rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--rp-text-muted);
+}
+
+.rp-kpi-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.rp-kpi-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--rp-text);
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+}
+
+.rp-kpi-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-top: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.rp-kpi-sub {
+    font-size: 0.74rem;
+    color: var(--rp-text-muted);
+    line-height: 1.25;
+}
+
+.rp-delta-pos {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.71rem;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--rp-green-soft);
+    color: var(--rp-green);
+}
+
+.rp-delta-neg {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.71rem;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--rp-red-soft);
+    color: var(--rp-red);
+}
+
+.rp-delta-neutral {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.71rem;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: var(--rp-text-muted);
+}
+
+/* ============================================================
+   SECTION HEADERS & CARDS
+   ============================================================ */
+.rp-section-title {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--rp-text);
+    letter-spacing: -0.01em;
+    margin: 1.35rem 0 0.15rem 0;
+}
+
+.rp-section-subtitle {
+    font-size: 0.8rem;
+    color: var(--rp-text-muted);
+    margin: 0 0 0.75rem 0;
+}
+
+/* Bordered Streamlit containers styled as dashboard panels */
+div[data-testid="stVerticalBlockBorderWrapper"] {
+    background: var(--rp-surface) !important;
+    border: 1px solid var(--rp-border) !important;
+    border-radius: var(--rp-radius) !important;
+    box-shadow: var(--rp-shadow) !important;
+    padding: 0.9rem 1.05rem !important;
+}
+
+.rp-card-title {
+    font-size: 0.93rem;
+    font-weight: 700;
+    color: var(--rp-text);
+    margin: 0 0 0.12rem 0;
+}
+
+.rp-card-desc {
+    font-size: 0.77rem;
+    color: var(--rp-text-muted);
+    margin: 0 0 0.55rem 0;
+}
+
+/* Insight Cards */
+.rp-insight-card {
+    background: var(--rp-surface);
+    border: 1px solid var(--rp-border);
+    border-left: 3px solid var(--rp-indigo);
+    border-radius: var(--rp-radius-sm);
+    padding: 0.85rem 1rem;
+    box-shadow: var(--rp-shadow);
+    height: 100%;
+}
+
+.rp-insight-card.positive { border-left-color: var(--rp-green); }
+.rp-insight-card.warning  { border-left-color: var(--rp-amber); }
+.rp-insight-card.info     { border-left-color: var(--rp-sky); }
+.rp-insight-card.negative { border-left-color: var(--rp-red); }
+
+.rp-insight-tag {
+    font-size: 0.67rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--rp-indigo);
+    margin-bottom: 0.28rem;
+}
+
+.rp-insight-card.positive .rp-insight-tag { color: var(--rp-green); }
+.rp-insight-card.warning .rp-insight-tag  { color: var(--rp-amber); }
+.rp-insight-card.info .rp-insight-tag     { color: var(--rp-sky); }
+.rp-insight-card.negative .rp-insight-tag { color: var(--rp-red); }
+
+.rp-insight-headline {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--rp-text);
+    margin-bottom: 0.2rem;
+}
+
+.rp-insight-body {
+    font-size: 0.8rem;
+    color: var(--rp-text-secondary);
+    line-height: 1.45;
+}
+
+/* Filter banner inside page */
+.rp-note-banner {
+    background: var(--rp-indigo-soft);
+    border: 1px solid #c7d2fe;
+    border-radius: var(--rp-radius-sm);
+    padding: 0.6rem 0.9rem;
+    font-size: 0.8rem;
+    color: #3730a3;
+    margin-bottom: 0.9rem;
+}
+
+/* Dataframe polish */
+div[data-testid="stDataFrame"] {
+    border: 1px solid var(--rp-border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Tabs polish */
+button[data-baseweb="tab"] {
+    font-size: 0.84rem !important;
+    font-weight: 600 !important;
+    color: var(--rp-text-muted) !important;
+    padding: 0.5rem 0.95rem !important;
+}
+
+button[data-baseweb="tab"][aria-selected="true"] {
+    color: var(--rp-indigo) !important;
+}
+
+div[data-baseweb="tab-highlight"] {
+    background-color: var(--rp-indigo) !important;
+}

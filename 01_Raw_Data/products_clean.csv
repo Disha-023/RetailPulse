@@ -1,0 +1,13 @@
+product_id,category,unit_cost_usd,unit_list_price_usd
+P01,grocery,4.0,10.0
+P02,home,5.0,12.0
+P03,office,6.0,14.0
+P04,grocery,7.0,16.0
+P05,home,8.0,18.0
+P06,office,9.0,20.0
+P07,grocery,10.0,22.0
+P08,home,11.0,24.0
+P09,office,12.0,26.0
+P10,grocery,13.0,28.0
+P11,home,14.0,30.0
+P12,office,15.0,32.0

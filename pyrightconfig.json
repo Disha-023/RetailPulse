@@ -1,0 +1,10 @@
+{
+  "include": [
+    "05_Dashboard"
+  ],
+  "extraPaths": [
+    "05_Dashboard"
+  ],
+  "pythonVersion": "3.13",
+  "pythonPlatform": "Windows"
+}
